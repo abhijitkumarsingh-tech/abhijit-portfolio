@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhijit Kumar Singh | Software Developer & CS Engineer</title>
+  <meta name="description" content="Personal portfolio of Abhijit Kumar Singh - Software Developer and Computer Science Engineer specializing in Python, C++, Data Structures & Algorithms, and modern web applications." />
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #080c14; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    /* Grid pattern background */
+    .bg-grid-pattern {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+    .light .bg-grid-pattern {
+      background-image: 
+        linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    }
+
+    /* Modal Backdrop */
+    .modal-active {
+      display: flex !important;
+    }
+  </style>
+</head>
+<body class="bg-[#080c14] text-slate-100 font-sans selection:bg-indigo-500/30 selection:text-indigo-200 antialiased overflow-x-hidden min-h-screen">
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scrollProgressBar" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-400 z-50 transition-all duration-100" style="width: 0%;"></div>
+
+  <!-- STICKY HEADER -->
+  <header id="mainHeader" class="fixed top-0 left-0 right-0 z-40 bg-[#080c14]/90 backdrop-blur-md border-b border-slate-800/80 py-3.5 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 p-[1.5px] shadow-lg shadow-indigo-500/20 group-hover:shadow-indigo-500/40 transition-all">
+          <div class="w-full h-full bg-[#0b0f19] rounded-[10px] flex items-center justify-center">
+            <span class="font-mono font-bold text-transparent bg-clip-text bg-gradient-to-tr from-indigo-400 to-cyan-400 text-sm">
+              AS
+            </span>
+          </div>
+        </div>
+        <div>
+          <span class="font-bold text-slate-100 block tracking-tight text-sm sm:text-base group-hover:text-indigo-400 transition-colors">
+            Abhijit K. Singh
+          </span>
+          <span class="text-[11px] font-mono text-slate-400 block">
+            Software Developer
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-1 xl:gap-2 text-xs xl:text-sm font-medium">
+        <a href="#home" class="px-3 py-1.5 rounded-lg text-indigo-400 bg-indigo-500/10 font-medium">Home</a>
+        <a href="#about" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">About</a>
+        <a href="#skills" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">Skills</a>
+        <a href="#education" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">Education</a>
+        <a href="#projects" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">Projects</a>
+        <a href="#journey" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">Journey</a>
+        <a href="#achievements" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">Achievements</a>
+        <a href="#github" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">GitHub</a>
+        <a href="#contact" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" type="button" class="p-2.5 rounded-xl border border-slate-700/60 bg-slate-900/60 text-slate-300 hover:text-indigo-400 transition-colors" title="Toggle Light / Dark mode">
+          <span id="themeIcon">☀️</span>
+        </button>
+
+        <!-- Resume Button -->
+        <button onclick="openModal('resumeModal')" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 shadow-md shadow-indigo-500/25 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>Resume</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" type="button" class="p-2 rounded-lg border border-slate-700/60 lg:hidden text-slate-300">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden px-4 pt-3 pb-5 bg-[#0c1220] border-b border-slate-800 space-y-1">
+      <a href="#home" class="block px-3 py-2 rounded-lg text-sm text-indigo-400 bg-indigo-500/10">Home</a>
+      <a href="#about" class="block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800/70">About</a>
+      <a href="#skills" class="block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800/70">Skills</a>
+      <a href="#education" class="block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800/70">Education</a>
+      <a href="#projects" class="block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800/70">Projects</a>
+      <a href="#journey" class="block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800/70">Journey</a>
+      <a href="#achievements" class="block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800/70">Achievements</a>
+      <a href="#github" class="block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800/70">GitHub</a>
+      <a href="#contact" class="block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800/70">Contact</a>
+      <button onclick="openModal('resumeModal')" class="w-full text-center py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 mt-2">Resume</button>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section id="home" class="relative min-h-[92vh] flex items-center justify-center pt-28 pb-16 overflow-hidden">
+    <!-- Background Accents -->
+    <div class="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none"></div>
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-indigo-600/15 rounded-full blur-[140px] pointer-events-none"></div>
+    <div class="absolute top-1/3 -left-40 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Left Column -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+          
+          <!-- Availability Pill -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-700/60 backdrop-blur-md">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <span class="text-xs font-medium text-slate-300">Available for Internships &amp; Collaborations</span>
+          </div>
+
+          <!-- Greeting & Main Headline -->
+          <div class="space-y-2">
+            <p class="text-sm sm:text-base font-mono uppercase tracking-wider text-indigo-400 font-semibold">
+              👋 Hi, I'm Abhijit Kumar Singh
+            </p>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+              Building <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400">Digital Experiences</span> Through Code.
+            </h1>
+          </div>
+
+          <!-- Animated Typing Text -->
+          <div class="flex items-center justify-center lg:justify-start gap-2 text-lg sm:text-2xl font-mono text-slate-300 min-h-[38px]">
+            <span class="text-indigo-400">&gt;</span>
+            <span id="typingHeadline" class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-300 font-semibold">Software Developer</span>
+            <span class="w-2.5 h-6 bg-indigo-400 animate-pulse inline-block"></span>
+          </div>
+
+          <!-- Bio -->
+          <p class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Computer Science Engineer (<strong class="text-slate-200">B.Tech 2nd Year @ GNIOT</strong>) with a solid 3-year foundational CSE Diploma. Specializing in Data Structures, backend web development with Python &amp; Flask, and building structured, maintainable software systems.
+          </p>
+
+          <!-- Badges -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1 text-xs font-mono">
+            <span class="px-3 py-1 rounded-lg bg-slate-800/80 border border-slate-700/60 text-slate-300 flex items-center gap-1.5">
+              <span class="text-indigo-400">✓</span> Diploma CGPA: 7.84
+            </span>
+            <span class="px-3 py-1 rounded-lg bg-slate-800/80 border border-slate-700/60 text-slate-300 flex items-center gap-1.5">
+              <span class="text-cyan-400">📍</span> GNIOT, Greater Noida
+            </span>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+            <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 hover:from-indigo-500 shadow-lg shadow-indigo-600/30 transition-all">
+              <span>View Projects</span>
+              <span>→</span>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-slate-200 bg-slate-900 border border-slate-700 hover:bg-slate-800 transition-colors">
+              <span>Let's Connect</span>
+            </a>
+            <button onclick="openModal('resumeModal')" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:text-white border border-slate-800 hover:border-slate-700 transition-colors">
+              <span>Resume</span>
+            </button>
+          </div>
+
+          <!-- Socials -->
+          <div class="flex items-center justify-center lg:justify-start gap-3 pt-3 text-slate-400 text-xs font-mono">
+            <span>Connect:</span>
+            <a href="https://github.com/abhijitkumarsingh-tech" target="_blank" rel="noreferrer" class="p-2 rounded-lg bg-slate-900 border border-slate-800 hover:text-white hover:border-slate-600 transition-colors">GitHub</a>
+            <a href="https://linkedin.com/in/abhijitkumarsingh-tech" target="_blank" rel="noreferrer" class="p-2 rounded-lg bg-slate-900 border border-slate-800 hover:text-white hover:border-slate-600 transition-colors">LinkedIn</a>
+            <a href="mailto:abhijitkumarsingh.dev@gmail.com" class="p-2 rounded-lg bg-slate-900 border border-slate-800 hover:text-white hover:border-slate-600 transition-colors">Email</a>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Code Card -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="w-full max-w-md rounded-2xl bg-[#0d1322] border border-slate-800 shadow-2xl overflow-hidden backdrop-blur-xl">
+            <!-- Window Titlebar -->
+            <div class="flex items-center justify-between px-4 py-3 bg-[#0a0f1c] border-b border-slate-800">
+              <div class="flex gap-2">
+                <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+                <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+                <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+              </div>
+              <span class="text-xs font-mono text-slate-400">engineer.json</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">v2.0</span>
+            </div>
+
+            <!-- Profile Info Header -->
+            <div class="p-6 border-b border-slate-800/80 flex items-center gap-4 bg-indigo-950/20">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-600 to-cyan-400 p-[2px]">
+                <div class="w-full h-full rounded-[14px] bg-[#0b0f19] flex items-center justify-center font-mono font-bold text-xl text-indigo-400">
+                  &lt;/&gt;
+                </div>
+              </div>
+              <div>
+                <h2 class="text-lg font-bold text-white">Abhijit Kumar Singh</h2>
+                <p class="text-xs text-indigo-400 font-mono">B.Tech CSE (2nd Year)</p>
+                <p class="text-xs text-slate-400">GNIOT | Ex-GP West Champaran</p>
+              </div>
+            </div>
+
+            <!-- JSON Body -->
+            <div class="p-5 font-mono text-xs text-slate-300 space-y-2">
+              <p class="text-slate-500">// Core Engineering Identity</p>
+              <div><span class="text-purple-400">const</span> developer = &#123;</div>
+              <div class="pl-4 space-y-1">
+                <div><span class="text-cyan-400">languages:</span> <span class="text-amber-300">["C++", "Python", "C", "Java"]</span>,</div>
+                <div><span class="text-cyan-400">diplomaCGPA:</span> <span class="text-emerald-400">7.84</span>,</div>
+                <div><span class="text-cyan-400">starProject:</span> <span class="text-amber-300">"Smart Complaint Management"</span>,</div>
+                <div><span class="text-cyan-400">focusDomain:</span> <span class="text-amber-300">"DSA &amp; Backend Systems"</span></div>
+              </div>
+              <div>&#125;;</div>
+            </div>
+
+            <!-- Floating Tech Chips -->
+            <div class="px-5 py-3 bg-[#090d18] border-t border-slate-800 flex flex-wrap gap-1.5 text-[11px] font-mono">
+              <span class="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">C++</span>
+              <span class="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Python</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Flask</span>
+              <span class="px-2 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">DSA</span>
+              <span class="px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/20">SQL</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT ME SECTION -->
+  <section id="about" class="py-24 bg-[#0a0f1d]/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Title -->
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-xs font-mono font-medium px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+          Engineering Narrative
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">About Me &amp; My Engineering Path</h2>
+        <p className="text-sm sm:text-base text-slate-400">
+          A deliberate transition from hands-on diploma foundations to advanced computer science engineering.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Story -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="p-7 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-4">
+            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+              <span>📖</span> The Computer Science Journey
+            </h3>
+            <p class="text-slate-300 leading-relaxed text-sm">
+              My journey in technology began with a 3-year Diploma in Computer Science &amp; Engineering at Government Polytechnic West Champaran (SBTE Bihar), which I completed with distinction (<strong class="text-indigo-300">7.84 CGPA</strong>). This gave me practical exposure to low-level programming in C and C++, relational database design, and hardware-software interaction.
+            </p>
+            <p class="text-slate-300 leading-relaxed text-sm">
+              Currently, I am in my <strong class="text-white">2nd Year of B.Tech in CSE at GNIOT</strong>, deepening my algorithmic mastery and building structured web software.
+            </p>
+            <p class="text-slate-300 leading-relaxed text-sm">
+              My engineering mindset prioritizes <strong class="text-cyan-300">Data Structures and Algorithms</strong>, systematic thinking, and modular code architecture rather than surface-level shortcuts.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-gradient-to-r from-indigo-950/40 to-slate-900 border border-indigo-500/20 text-slate-300 text-sm italic">
+            "Great software engineers aren't defined by the number of frameworks they skim, but by how deeply they understand fundamentals, solve ambiguity, and write software that lasts."
+          </div>
+        </div>
+
+        <!-- 4 Cards -->
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+          <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/40 transition-colors">
+            <div class="flex justify-between items-center mb-2">
+              <h4 class="font-bold text-white text-base">Academic Background</h4>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Strong Foundation</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Diploma in CSE (7.84 CGPA) &amp; B.Tech 2nd Year at GNIOT.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/40 transition-colors">
+            <div class="flex justify-between items-center mb-2">
+              <h4 class="font-bold text-white text-base">Current Focus</h4>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Active Learning</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Deepening DSA, Object-Oriented Design, and Full-Stack Systems.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/40 transition-colors">
+            <div class="flex justify-between items-center mb-2">
+              <h4 class="font-bold text-white text-base">Technical Interests</h4>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Engineering</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Backend architectures, Database Optimization, RESTful APIs.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/40 transition-colors">
+            <div class="flex justify-between items-center mb-2">
+              <h4 class="font-bold text-white text-base">Career Goal</h4>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Aspiration</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">To engineer robust, high-performance software systems at a global tech leader.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TECHNICAL SKILLS SECTION -->
+  <section id="skills" class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+        <span class="text-xs font-mono font-medium px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+          Technical Capabilities
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Technical Skills &amp; Core Competencies</h2>
+        <p class="text-sm sm:text-base text-slate-400">
+          Categorized technical stack focused on core computer science foundations, systems programming, and modern web architectures.
+        </p>
+      </div>
+
+      <!-- Skills Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Programming Languages -->
+        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-indigo-400 font-mono">💻</span>
+            <h3 class="text-lg font-bold text-white">Programming Languages</h3>
+          </div>
+          <p class="text-xs text-slate-400 mb-4">Core languages for problem solving, memory modeling, and backend systems.</p>
+          <div class="space-y-3">
+            <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+              <div class="flex justify-between items-center mb-1"><span class="text-sm font-semibold text-slate-200">C</span><span class="text-[10px] font-mono text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">Verified</span></div>
+              <div class="flex flex-wrap gap-1.5"><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Structured Programming</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Pointers</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Memory Allocation</span></div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+              <div class="flex justify-between items-center mb-1"><span class="text-sm font-semibold text-slate-200">C++</span><span class="text-[10px] font-mono text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">Verified</span></div>
+              <div class="flex flex-wrap gap-1.5"><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">OOP</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">STL</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">DSA Practice</span></div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+              <div class="flex justify-between items-center mb-1"><span class="text-sm font-semibold text-slate-200">Python</span><span class="text-[10px] font-mono text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">Verified</span></div>
+              <div class="flex flex-wrap gap-1.5"><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Backend Web</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Flask</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Automation</span></div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+              <div class="flex justify-between items-center mb-1"><span class="text-sm font-semibold text-slate-200">Java</span><span class="text-[10px] font-mono text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">Verified</span></div>
+              <div class="flex flex-wrap gap-1.5"><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">OOP</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Collections</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Web Development -->
+        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-cyan-400 font-mono">🌐</span>
+            <h3 class="text-lg font-bold text-white">Web Development</h3>
+          </div>
+          <p class="text-xs text-slate-400 mb-4">Modern frontend layouts, responsive designs, and backend RESTful architectures.</p>
+          <div class="space-y-3">
+            <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+              <div class="flex justify-between items-center mb-1"><span class="text-sm font-semibold text-slate-200">HTML5 &amp; CSS3</span><span class="text-[10px] font-mono text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">Verified</span></div>
+              <div class="flex flex-wrap gap-1.5"><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Semantic Tags</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Flexbox &amp; Grid</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Responsive UI</span></div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+              <div class="flex justify-between items-center mb-1"><span class="text-sm font-semibold text-slate-200">JavaScript</span><span class="text-[10px] font-mono text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">Verified</span></div>
+              <div class="flex flex-wrap gap-1.5"><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">ES6+</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Async / Promises</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">DOM Manipulation</span></div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+              <div class="flex justify-between items-center mb-1"><span class="text-sm font-semibold text-slate-200">Tailwind CSS</span><span class="text-[10px] font-mono text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">Verified</span></div>
+              <div class="flex flex-wrap gap-1.5"><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Utility-First</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Custom Dark Theme</span></div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+              <div class="flex justify-between items-center mb-1"><span class="text-sm font-semibold text-slate-200">Flask (Python)</span><span class="text-[10px] font-mono text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">Verified</span></div>
+              <div class="flex flex-wrap gap-1.5"><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Authentication</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Jinja2</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">REST APIs</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CS Fundamentals -->
+        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-purple-400 font-mono">⚙️</span>
+            <h3 class="text-lg font-bold text-white">CS Fundamentals</h3>
+          </div>
+          <p class="text-xs text-slate-400 mb-4">Core theoretical and applied computer science curriculum.</p>
+          <div class="space-y-3">
+            <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+              <div class="flex justify-between items-center mb-1"><span class="text-sm font-semibold text-slate-200">Data Structures &amp; Algorithms</span><span class="text-[10px] font-mono text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">Verified</span></div>
+              <div class="flex flex-wrap gap-1.5"><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Arrays &amp; Strings</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Trees</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Sorting &amp; Searching</span></div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+              <div class="flex justify-between items-center mb-1"><span class="text-sm font-semibold text-slate-200">DBMS</span><span class="text-[10px] font-mono text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">Verified</span></div>
+              <div class="flex flex-wrap gap-1.5"><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">SQL</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Relational Schema</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Normalization</span></div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+              <div class="flex justify-between items-center mb-1"><span class="text-sm font-semibold text-slate-200">Operating Systems &amp; Networks</span><span class="text-[10px] font-mono text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">Verified</span></div>
+              <div class="flex flex-wrap gap-1.5"><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Scheduling</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">TCP/IP</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Memory Management</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tools & Platforms -->
+        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-emerald-400 font-mono">🛠️</span>
+            <h3 class="text-lg font-bold text-white">Tools &amp; Platforms</h3>
+          </div>
+          <p class="text-xs text-slate-400 mb-4">Version control, command-line environments, and code editors.</p>
+          <div class="space-y-3">
+            <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+              <div class="flex justify-between items-center mb-1"><span class="text-sm font-semibold text-slate-200">Git &amp; GitHub</span><span class="text-[10px] font-mono text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">Verified</span></div>
+              <div class="flex flex-wrap gap-1.5"><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Branching</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Commit History</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Open Source</span></div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+              <div class="flex justify-between items-center mb-1"><span class="text-sm font-semibold text-slate-200">VS Code &amp; Linux CLI</span><span class="text-[10px] font-mono text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">Verified</span></div>
+              <div class="flex flex-wrap gap-1.5"><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Debugging</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Shell Navigation</span><span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">Scripting</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. EDUCATION TIMELINE -->
+  <section id="education" class="py-24 bg-[#090d19]/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-xs font-mono font-medium px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+          Academic Pathway
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Education Timeline</h2>
+        <p class="text-sm sm:text-base text-slate-400">
+          A continuous track of academic commitment, engineering fundamentals, and high academic performance.
+        </p>
+      </div>
+
+      <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- B.Tech Card -->
+        <div class="p-6 sm:p-7 rounded-2xl bg-slate-900/70 border border-slate-800">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-mono px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">2026 – Present</span>
+            <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Status: B.Tech 2nd Year (In Progress)</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">B.Tech in Computer Science &amp; Engineering</h3>
+          <p class="text-sm font-medium text-cyan-300 mt-1">Greater Noida Institute of Technology (GNIOT)</p>
+          <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+            Pursuing Bachelor of Technology with focus on Advanced Data Structures, System Design, Database Systems, Computer Networks, and modern Software Engineering practices.
+          </p>
+          <div class="mt-4 pt-4 border-t border-slate-800 text-xs text-slate-300 space-y-1">
+            <p class="text-slate-400 font-mono text-[11px] uppercase">Highlights:</p>
+            <div>› Core CS Curriculum: DSA, Operating Systems, Computer Networks, DBMS</div>
+            <div>› Building practical software systems and full-stack projects</div>
+          </div>
+        </div>
+
+        <!-- Diploma Card -->
+        <div class="p-6 sm:p-7 rounded-2xl bg-slate-900/70 border border-slate-800">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-mono px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">2023 – 2026</span>
+            <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">CGPA: 7.84 / 10 (Distinction)</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Diploma in Computer Science &amp; Engineering</h3>
+          <p class="text-sm font-medium text-cyan-300 mt-1">Government Polytechnic West Champaran</p>
+          <p class="text-xs font-mono text-slate-400">Affiliated with State Board of Technical Education (SBTE) Bihar</p>
+          <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+            Completed a rigorous 3-year technical curriculum emphasizing software programming, hardware fundamentals, digital electronics, web fundamentals, and capstone software project.
+          </p>
+          <div class="mt-4 pt-4 border-t border-slate-800 text-xs text-slate-300 space-y-1">
+            <p class="text-slate-400 font-mono text-[11px] uppercase">Highlights:</p>
+            <div>› Achieved 7.84 CGPA across 6 semesters</div>
+            <div>› Solid practical grounding in C, C++, Java, DBMS, and Web Technologies</div>
+          </div>
+        </div>
+
+        <!-- Class 10 Card -->
+        <div class="p-6 sm:p-7 rounded-2xl bg-slate-900/70 border border-slate-800">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-mono px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Completed</span>
+            <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Percentage: 76.4% (First Division)</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Secondary School Examination (Class 10)</h3>
+          <p class="text-sm font-medium text-cyan-300 mt-1">Bihar School Examination Board (BSEB) Patna</p>
+          <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+            Built a strong analytical and quantitative foundation in Mathematics, Science, and Logical Reasoning.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. FEATURED PROJECTS -->
+  <section id="projects" class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+        <span class="text-xs font-mono font-medium px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+          Featured Engineering
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Featured Projects &amp; Software Systems</h2>
+        <p class="text-sm sm:text-base text-slate-400">
+          Real engineering projects demonstrating end-to-end full-stack architectures, authentication, role control, and database workflows.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Star Project: Smart Complaint Management System -->
+        <div class="rounded-2xl bg-slate-900/60 border border-indigo-500/50 shadow-xl flex flex-col justify-between overflow-hidden">
+          <div class="p-6 bg-gradient-to-br from-indigo-950/30 to-slate-900 border-b border-slate-800">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-mono text-cyan-300">Full-Stack Web App</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-semibold">Featured Star Project</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Smart Complaint Management System</h3>
+          </div>
+
+          <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-xs sm:text-sm text-slate-300 line-clamp-3 mb-3">
+                A comprehensive grievance redressal web platform built using Python and Flask. Enables citizens and students to register issues categorized by department and monitor live resolution stages.
+              </p>
+              <div class="space-y-1 text-xs text-slate-400">
+                <div class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span> User &amp; Admin Authentication</div>
+                <div class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span> Categorized Grievance Routing</div>
+                <div class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span> Live Status Workflow Tracking</div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800">
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-950 text-slate-300 border border-slate-800">Python</span>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-950 text-slate-300 border border-slate-800">Flask</span>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-950 text-slate-300 border border-slate-800">Tailwind CSS</span>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-950 text-slate-300 border border-slate-800">SQLite</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <button onclick="openModal('projectModal')" class="text-xs font-semibold text-indigo-400 hover:underline">
+                  Case Study &amp; Specs
+                </button>
+                <a href="https://github.com/abhijitkumarsingh-tech" target="_blank" rel="noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-medium text-slate-200 hover:bg-slate-700">
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Placeholder 2 -->
+        <div class="rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between overflow-hidden">
+          <div class="p-6 bg-gradient-to-br from-indigo-950/20 to-slate-900 border-b border-slate-800">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-mono text-cyan-300">Algorithms &amp; Education</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-300">In Development</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Interactive Algorithm &amp; DSA Workbench</h3>
+          </div>
+
+          <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-xs sm:text-sm text-slate-300 line-clamp-3 mb-3">
+                An interactive web-based visualizer designed to animate sorting algorithms (QuickSort, MergeSort), binary tree traversals, and pathfinding algorithms with real-time complexity breakdowns.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-800">
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-950 text-slate-300 border border-slate-800">C++</span>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-950 text-slate-300 border border-slate-800">JavaScript</span>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-950 text-slate-300 border border-slate-800">HTML5 Canvas</span>
+              </div>
+              <div class="flex items-center justify-between text-xs text-slate-500 font-mono">
+                <span>Architecture in Progress</span>
+                <a href="https://github.com/abhijitkumarsingh-tech" target="_blank" rel="noreferrer" class="text-slate-300 hover:text-white">GitHub ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Placeholder 3 -->
+        <div class="rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between overflow-hidden">
+          <div class="p-6 bg-gradient-to-br from-indigo-950/20 to-slate-900 border-b border-slate-800">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-mono text-cyan-300">Backend &amp; Systems</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-300">Upcoming Slot</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">RESTful Task &amp; Workflow Engine</h3>
+          </div>
+
+          <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-xs sm:text-sm text-slate-300 line-clamp-3 mb-3">
+                A clean REST API backend service implementing CRUD operations, token authentication, priority scheduling, and automated deadline notifications.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-800">
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-950 text-slate-300 border border-slate-800">Python</span>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-950 text-slate-300 border border-slate-800">Flask</span>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-950 text-slate-300 border border-slate-800">PostgreSQL</span>
+              </div>
+              <div class="flex items-center justify-between text-xs text-slate-500 font-mono">
+                <span>Planned for 2026</span>
+                <a href="https://github.com/abhijitkumarsingh-tech" target="_blank" rel="noreferrer" class="text-slate-300 hover:text-white">GitHub ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 6. EXPERIENCE & JOURNEY -->
+  <section id="journey" class="py-24 bg-[#090d19]/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-xs font-mono font-medium px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+          Honest Trajectory
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Experience &amp; Learning Journey</h2>
+        <p class="text-sm sm:text-base text-slate-400">
+          A transparent representation of my software engineering progression, deliberate practice, and technical milestones.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-mono text-indigo-400 font-semibold block mb-1">PHASE 1: FOUNDATIONS</span>
+            <h3 class="text-lg font-bold text-white">Diploma in Computer Science &amp; Engineering</h3>
+            <div class="flex gap-2 mt-2 mb-4">
+              <span class="text-xs font-mono text-slate-400 bg-slate-800 px-2 py-0.5 rounded">2023 – 2026</span>
+              <span class="text-xs font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded">Academic &amp; Lab Work</span>
+            </div>
+            <ul class="space-y-2.5 pt-3 border-t border-slate-800 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span> Mastered C &amp; C++ memory management, pointers, and structured programming.</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span> Explored relational database schemas and SQL normal forms.</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span> Studied CPU architecture, digital logic, and network models.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-mono text-indigo-400 font-semibold block mb-1">PHASE 2: APPLIED ENGINEERING</span>
+            <h3 class="text-lg font-bold text-white">Full-Stack Development &amp; Python Systems</h3>
+            <div class="flex gap-2 mt-2 mb-4">
+              <span class="text-xs font-mono text-slate-400 bg-slate-800 px-2 py-0.5 rounded">2024 – 2025</span>
+              <span class="text-xs font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded">Project Systems</span>
+            </div>
+            <ul class="space-y-2.5 pt-3 border-t border-slate-800 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span> Engineered the Smart Complaint Management System with Flask.</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span> Implemented secure password hashing, sessions, and role permissions.</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span> Adopted modern UI design using Tailwind CSS.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-mono text-indigo-400 font-semibold block mb-1">PHASE 3: ADVANCED CS &amp; DSA</span>
+            <h3 class="text-lg font-bold text-white">B.Tech 2nd Year &amp; Core Computer Science</h3>
+            <div class="flex gap-2 mt-2 mb-4">
+              <span class="text-xs font-mono text-slate-400 bg-slate-800 px-2 py-0.5 rounded">2026 – Present</span>
+              <span class="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">Current Active Focus</span>
+            </div>
+            <ul class="space-y-2.5 pt-3 border-t border-slate-800 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span> Pursuing B.Tech CSE at GNIOT, advancing theoretical computer science.</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span> Disciplined DSA problem solving on LeetCode &amp; HackerRank.</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span> Deepening knowledge in OS scheduling, multi-threading, and distributed web.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7. ACHIEVEMENTS -->
+  <section id="achievements" class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-xs font-mono font-medium px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+          Milestones &amp; Credentials
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Achievements &amp; Certifications</h2>
+        <p class="text-sm sm:text-base text-slate-400">
+          Verified academic excellence and designated slots for verified industry certifications.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <div class="p-6 rounded-2xl bg-slate-900/60 border border-indigo-500/40 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-mono text-indigo-400 font-semibold">Academic Distinction</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">✓ Verified</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">Diploma in CSE – 7.84 CGPA</h3>
+            <p class="text-xs text-slate-400">Issued by State Board of Technical Education (SBTE) Bihar • 2026</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-3">Graduated with First Class distinction across all 6 semesters at Government Polytechnic West Champaran.</p>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900/60 border border-indigo-500/40 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-mono text-indigo-400 font-semibold">Secondary Board</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">✓ Verified</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">Class 10 Matriculation – 76.4%</h3>
+            <p class="text-xs text-slate-400">Issued by Bihar School Examination Board (BSEB) Patna</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-3">Achieved high First Division with strong academic scores in Mathematics and Science.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 8. GITHUB INTEGRATION -->
+  <section id="github" class="py-24 bg-[#090d19]/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-xs font-mono font-medium px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+          Open Source Activity
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">GitHub Integration &amp; Repositories</h2>
+        <p class="text-sm sm:text-base text-slate-400">
+          Live integration fetching public repositories and coding activity directly from GitHub.
+        </p>
+      </div>
+
+      <div class="max-w-4xl mx-auto p-6 sm:p-8 rounded-2xl bg-slate-900/80 border border-slate-800 mb-8">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div>
+            <h3 class="text-xl font-bold text-white">@abhijitkumarsingh-tech</h3>
+            <p class="text-xs text-slate-400 mt-1 max-w-md">Computer Science Engineer | Python, C++, DSA Enthusiast</p>
+          </div>
+          <a href="https://github.com/abhijitkumarsingh-tech" target="_blank" rel="noreferrer" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">
+            Visit GitHub Profile ↗
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 mt-6 pt-6 border-t border-slate-800 text-center">
+          <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+            <span id="ghReposCount" class="block text-xl font-bold text-white font-mono">12</span>
+            <span class="text-xs text-slate-400">Public Repos</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+            <span id="ghFollowersCount" class="block text-xl font-bold text-indigo-400 font-mono">18+</span>
+            <span class="text-xs text-slate-400">Followers</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+            <span class="block text-xl font-bold text-cyan-400 font-mono">100%</span>
+            <span class="text-xs text-slate-400">Open Source</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 9. CODING PROFILES -->
+  <section id="coding-profiles" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+        <span class="text-xs font-mono font-medium px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+          Problem Solving Platforms
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Competitive &amp; Algorithmic Profiles</h2>
+        <p class="text-sm sm:text-base text-slate-400">
+          Platforms where I actively practice Data Structures, algorithmic problem solving, and language proficiencies.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="text-lg font-bold text-white">LeetCode</h3>
+              <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full border text-amber-400 bg-amber-400/10 border-amber-400/20">Active DSA Practice</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">Algorithmic problem solving focusing on Arrays, Strings, Trees, and Dynamic Programming.</p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-slate-800 flex justify-between items-center text-xs">
+            <span class="text-slate-400 font-mono">ID: abhijitkumarsingh</span>
+            <a href="https://leetcode.com/" target="_blank" rel="noreferrer" class="text-indigo-400 font-semibold hover:underline">View ↗</a>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="text-lg font-bold text-white">HackerRank</h3>
+              <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full border text-emerald-400 bg-emerald-400/10 border-emerald-400/20">Language Badges</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">Core programming language proficiencies in C++, C, and Python problem-solving domains.</p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-slate-800 flex justify-between items-center text-xs">
+            <span class="text-slate-400 font-mono">ID: abhijitkumarsingh</span>
+            <a href="https://www.hackerrank.com/" target="_blank" rel="noreferrer" class="text-indigo-400 font-semibold hover:underline">View ↗</a>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="text-lg font-bold text-white">GeeksforGeeks</h3>
+              <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full border text-green-400 bg-green-400/10 border-green-400/20">CS Concepts</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">Computer Science fundamentals, standard algorithm implementations, and competitive coding.</p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-slate-800 flex justify-between items-center text-xs">
+            <span class="text-slate-400 font-mono">ID: abhijitkumarsingh</span>
+            <a href="https://www.geeksforgeeks.org/" target="_blank" rel="noreferrer" class="text-indigo-400 font-semibold hover:underline">View ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 10. CONTACT SECTION -->
+  <section id="contact" class="py-24 bg-[#0a0f1d]/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-xs font-mono font-medium px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+          Initiate Communication
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Let's Connect &amp; Collaborate</h2>
+        <p class="text-sm sm:text-base text-slate-400">
+          Interested in discussing an internship opportunity, technical collaboration, or engineering project? Feel free to reach out.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-6xl mx-auto">
+        <!-- Contact Details -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="p-7 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-6">
+            <h3 class="text-xl font-bold text-white">Contact Information</h3>
+            <p class="text-xs sm:text-sm text-slate-400">
+              I am actively seeking software development internships, open-source projects, and engineering networking opportunities.
+            </p>
+
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="flex justify-between items-center text-xs text-slate-400 mb-1">
+                <span>Direct Email</span>
+                <button id="copyEmailBtn" onclick="copyEmailToClipboard()" class="text-indigo-400 hover:underline">
+                  Copy
+                </button>
+              </div>
+              <p class="text-sm font-semibold text-slate-200 select-all">abhijitkumarsingh.dev@gmail.com</p>
+            </div>
+
+            <div class="flex gap-3">
+              <a href="https://github.com/abhijitkumarsingh-tech" target="_blank" rel="noreferrer" class="flex-1 text-center py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 hover:bg-slate-700 transition-colors">
+                GitHub
+              </a>
+              <a href="https://linkedin.com/in/abhijitkumarsingh-tech" target="_blank" rel="noreferrer" class="flex-1 text-center py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 hover:bg-slate-700 transition-colors">
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="lg:col-span-7">
+          <div class="p-7 sm:p-8 rounded-2xl bg-slate-900/70 border border-slate-800">
+            <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-mono text-slate-300 mb-1">Your Name *</label>
+                  <input type="text" id="contactName" required placeholder="Alex Morgan" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                  <label class="block text-xs font-mono text-slate-300 mb-1">Your Email *</label>
+                  <input type="email" id="contactEmail" required placeholder="alex@company.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-mono text-slate-300 mb-1">Subject *</label>
+                <input type="text" id="contactSubject" required placeholder="Internship Opportunity / Project Collaboration" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
+              </div>
+
+              <div>
+                <label class="block text-xs font-mono text-slate-300 mb-1">Message *</label>
+                <textarea id="contactMessage" rows="4" required placeholder="Hello Abhijit, I came across your portfolio..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 shadow-lg shadow-indigo-600/30 transition-all">
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 11. FOOTER -->
+  <footer class="bg-[#060910] border-t border-slate-800 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <span class="font-bold text-white text-base">Abhijit Kumar Singh</span>
+        <p class="text-xs text-slate-400">Software Developer | Computer Science Engineer</p>
+      </div>
+      <p class="text-xs font-mono text-slate-500">© 2026 Abhijit Kumar Singh. All rights reserved.</p>
+      <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="text-xs font-mono text-indigo-400 hover:underline">
+        Back to Top ↑
+      </button>
+    </div>
+  </footer>
+
+  <!-- RESUME MODAL -->
+  <div id="resumeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="relative w-full max-w-xl rounded-2xl bg-[#0d1322] border border-slate-800 p-6 sm:p-8 space-y-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+        <h3 class="text-xl font-bold text-white">Abhijit Kumar Singh – Resume</h3>
+        <button onclick="closeModal('resumeModal')" class="text-slate-400 hover:text-white">✕</button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm text-slate-300">
+        <p><strong>Title:</strong> Software Developer | Computer Science Engineer</p>
+        <p><strong>Education:</strong> B.Tech in CSE (GNIOT 2nd Year) | Diploma in CSE (SBTE Bihar, 7.84 CGPA)</p>
+        <p><strong>Core Languages:</strong> C, C++, Python, Java</p>
+        <p><strong>Web &amp; Frameworks:</strong> HTML5, CSS3, JavaScript, Tailwind CSS, Flask</p>
+        <p><strong>CS Fundamentals:</strong> Data Structures &amp; Algorithms, DBMS, Operating Systems, Computer Networks</p>
+        <p><strong>Featured Project:</strong> Smart Complaint Management System (Python, Flask, Auth, Status Tracking)</p>
+      </div>
+      <div class="p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs text-indigo-300">
+        ℹ️ To enable 1-click downloads of your compiled PDF, simply place your <code class="bg-slate-900 px-1 py-0.5 rounded text-white font-mono">resume.pdf</code> inside the <code class="bg-slate-900 px-1 py-0.5 rounded text-white font-mono">public/</code> folder!
+      </div>
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
+        <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-800 text-xs font-medium text-slate-200 hover:bg-slate-700">Print / Save PDF</button>
+        <button onclick="closeModal('resumeModal')" class="px-4 py-2 rounded-xl bg-indigo-600 text-xs font-medium text-white hover:bg-indigo-500">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT CASE STUDY MODAL -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="relative w-full max-w-2xl rounded-2xl bg-[#0d1322] border border-slate-800 p-6 sm:p-8 space-y-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+        <h3 class="text-xl font-bold text-white">Smart Complaint Management System</h3>
+        <button onclick="closeModal('projectModal')" class="text-slate-400 hover:text-white">✕</button>
+      </div>
+      <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+        <h4 class="text-xs font-mono text-amber-400 uppercase font-semibold mb-1">Problem Statement</h4>
+        <p class="text-xs text-slate-300">
+          Institutions and organizations often struggle with fragmented grievance redressal, lost paper records, lack of accountability, and zero visibility for users tracking their submitted complaints.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-xs font-mono text-indigo-400 uppercase font-semibold mb-2">Core Features &amp; Architecture</h4>
+        <div class="space-y-1.5 text-xs text-slate-300">
+          <div class="flex items-start gap-2"><span class="text-emerald-400">✓</span> Role-Based Authentication: Passwords hashed with bcrypt and session management for students and admins.</div>
+          <div class="flex items-start gap-2"><span class="text-emerald-400">✓</span> Automated Category Routing: Grievances classified into Infrastructure, Academic, Maintenance, or Technical.</div>
+          <div class="flex items-start gap-2"><span class="text-emerald-400">✓</span> Live Status Workflow: Stages tracked through Pending, Under Review, In Progress, and Resolved.</div>
+          <div class="flex items-start gap-2"><span class="text-emerald-400">✓</span> Responsive UI: Tailored mobile-first glassmorphic interface with Tailwind CSS.</div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-3 pt-4 border-t border-slate-800">
+        <a href="https://github.com/abhijitkumarsingh-tech" target="_blank" rel="noreferrer" class="px-4 py-2 rounded-xl bg-slate-800 text-xs font-medium text-white hover:bg-slate-700">View on GitHub ↗</a>
+        <button onclick="closeModal('projectModal')" class="px-4 py-2 rounded-xl bg-indigo-600 text-xs font-medium text-white hover:bg-indigo-500">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC (100% NATIVE VANILLA JS - NO BABEL NEEDED) -->
+  <script>
+    // 1. Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const totalScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = (window.scrollY / totalScroll) * 100;
+      document.getElementById('scrollProgressBar').style.width = progress + '%';
+    });
+
+    // 2. Animated Typing Effect
+    const phrases = [
+      "Software Developer",
+      "Computer Science Engineer",
+      "Problem Solver",
+      "Aspiring Full-Stack Developer"
+    ];
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typingElement = document.getElementById('typingHeadline');
+
+    function typeLoop() {
+      const current = phrases[phraseIndex];
+      if (!isDeleting) {
+        typingElement.textContent = current.substring(0, charIndex + 1);
+        charIndex++;
+        if (charIndex === current.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 1600);
+          return;
+        }
+      } else {
+        typingElement.textContent = current.substring(0, charIndex - 1);
+        charIndex--;
+        if (charIndex === 0) {
+          isDeleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+        }
+      }
+      setTimeout(typeLoop, isDeleting ? 40 : 80);
+    }
+    typeLoop();
+
+    // 3. Theme Toggle (Dark / Light)
+    const themeBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    themeBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        html.classList.add('light');
+        themeIcon.textContent = '🌙';
+      } else {
+        html.classList.remove('light');
+        html.classList.add('dark');
+        themeIcon.textContent = '☀️';
+      }
+    });
+
+    // 4. Mobile Menu
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // 5. Modal Handlers
+    function openModal(id) {
+      document.getElementById(id).classList.add('modal-active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('modal-active');
+      document.body.style.overflow = 'auto';
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal('resumeModal');
+        closeModal('projectModal');
+      }
+    });
+
+    // 6. Copy Email
+    function copyEmailToClipboard() {
+      navigator.clipboard.writeText('abhijitkumarsingh.dev@gmail.com');
+      const btn = document.getElementById('copyEmailBtn');
+      btn.textContent = '✓ Copied!';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+    }
+
+    // 7. Contact Form Handler (Direct Mailto Dispatch)
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value;
+      const email = document.getElementById('contactEmail').value;
+      const subject = document.getElementById('contactSubject').value;
+      const message = document.getElementById('contactMessage').value;
+
+      const mailtoUrl = `mailto:abhijitkumarsingh.dev@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+        `From: ${name} (${email})\n\nMessage:\n${message}`
+      )}`;
+
+      window.location.href = mailtoUrl;
+      alert("Opening your email client to send your message directly to Abhijit!");
+    }
+
+    // 8. GitHub API live fetch
+    fetch('https://api.github.com/users/abhijitkumarsingh-tech')
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (data) {
+          if (data.public_repos !== undefined) document.getElementById('ghReposCount').textContent = data.public_repos;
+          if (data.followers !== undefined) document.getElementById('ghFollowersCount').textContent = data.followers;
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
